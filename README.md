@@ -1,11 +1,11 @@
 # Essentials
 
-An all-in-one essentials plugin for **Paper** and **Folia** Minecraft servers (1.21+).
+An all-in-one essentials plugin for **Paper** and **Folia** Minecraft servers (1.21.1 – 26.x).
 It covers the everyday commands a server needs: utility menus, teleports, warps, moderation tools and a built-in economy, all stored in a single SQLite database.
 
 - **Author:** Gurbaksh
 - **Version:** 1.0
-- **Server:** Paper / Folia 1.21.1 or newer
+- **Server:** Paper / Folia 1.21.1 up to 26.x (checked on every push by compiling against both)
 - **Java:** 21+
 - **Optional:** [Vault](https://github.com/MilkBowl/VaultAPI), [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI)
 
