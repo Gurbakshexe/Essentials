@@ -11,6 +11,7 @@
     <name>Essentials</name>
 
     <properties>
+        <paper.version>1.21.1-R0.1-SNAPSHOT</paper.version>
         <!-- Java 21 bytecode runs on every supported server, including those that run Java 25 -->
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -36,7 +37,7 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>1.21.1-R0.1-SNAPSHOT</version>
+            <version>${paper.version}</version>
             <scope>provided</scope>
         </dependency>
         <!-- Optional at runtime: the economy registers with Vault when it is installed. -->

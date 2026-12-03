@@ -1,0 +1,41 @@
+name: Compatibility check
+
+# Compiles the plugin against the oldest and newest supported Paper API versions,
+# so code that breaks on newer Minecraft versions is caught before a release.
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: "1.21.1 (oldest)"
+            prefix: "1.21.1-"
+            java: "21"
+          - name: "latest 1.21.x"
+            prefix: "1.21."
+            java: "21"
+          - name: "latest 26.x (newest)"
+            prefix: "26."
+            java: "25"
+    name: Paper ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - name: Find Paper API version
+        id: paper
+        run: |
+          meta=$(curl -fsSL https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/maven-metadata.xml)
+          version=$(echo "$meta" | grep -oP '(?<=<version>)[^<]+' | grep "^${{ matrix.prefix }}" | sort -V | tail -1)
+          echo "Using paper-api $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Compile against ${{ steps.paper.outputs.version }}
+        run: mvn -B -q compile -Dpaper.version=${{ steps.paper.outputs.version }} -Dmaven.compiler.release=${{ matrix.java }} -Dmaven.compiler.showDeprecation=true

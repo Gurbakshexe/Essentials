@@ -327,5 +327,5 @@ msg:
   spy: "&8[&7SPY&8] &7%sender% ▶ %player%: &f%message%"
   disabled: "&c%player% has private messages turned off."
   self: "&cYou can't message yourself."
-  toggle-on: "&aPrivate messages are now &2on&a."
-  toggle-off: "&cPrivate messages are now &4off&c."
+  toggle-on: "&aPrivate messages are now Enabled."
+  toggle-off: "&cPrivate messages are now Disabled."

@@ -361,7 +361,7 @@ economy:
 #  %prefix% / %suffix% - from your permission plugin through Vault (empty without Vault),
 #  and ANY PlaceholderAPI placeholder, for example %eternal_tags% or %luckperms_prefix%.
 #  Colours: &a, &l ... and hex &#fcba03.
-chat-format: '%prefix%%player% &7▶ %chat%'
+chat-format: '%prefix%%player% &7▶ &f%chat%'
 
 # ----------------------------------------------------------------------
 #  /disposal (/trash)
