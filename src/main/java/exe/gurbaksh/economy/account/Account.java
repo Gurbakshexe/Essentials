@@ -65,13 +65,6 @@ public final class Account {
     }
 
     /** Removes the amount if the balance covers it. */
-    /** Takes up to the amount in one step, never going below zero. */
-    public synchronized void withdrawUpTo(long amount) {
-        if (amount > 0) {
-            set(Math.max(0, balance() - amount));
-        }
-    }
-
     public synchronized boolean withdraw(long amount) {
         if (amount < 0 || balance < amount) {
             return false;

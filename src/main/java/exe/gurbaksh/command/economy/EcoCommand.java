@@ -53,7 +53,14 @@ public final class EcoCommand extends BaseCommand {
 
         switch (action) {
             case "give" -> target.deposit(amount);
-            case "take" -> target.withdrawUpTo(amount);
+            case "take" -> {
+                // withdraw() is atomic and refuses (changing nothing) if the balance is too low
+                if (!target.withdraw(amount)) {
+                    messages().send(sender, Message.ECO_TAKE_INSUFFICIENT, "%player%", target.name(),
+                            "%amount%", Amounts.format(amount), "%balance%", Amounts.format(target.balance()));
+                    return true;
+                }
+            }
             default -> target.set(amount);
         }
         economy.accounts().markDirty();

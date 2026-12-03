@@ -299,6 +299,8 @@ economy:
   eco-usage: '&7/eco <give|take|set> <player> <amount>'
   # %player% %balance%
   eco-result: '&f%player% now has &#6BFF00$%balance%'
+  # /eco take for more than the player has: %amount% - asked, %balance% - what they have
+  eco-take-insufficient: '&#FF2121%player% doesn''t have $%amount%. &7(they have $%balance%)'
 
   # The confirmation screen (layout and items are in config.yml: economy.pay.confirm-menu).
   # %player% - the receiver, %amount% - the sum

@@ -151,6 +151,7 @@ public enum Message {
     ECO_CONSOLE_NEEDS_PLAYER("economy.console-needs-player", true),
     ECO_INVALID_AMOUNT("economy.invalid-amount", true),
     ECO_USAGE("economy.eco-usage", true),
+    ECO_TAKE_INSUFFICIENT("economy.eco-take-insufficient", true),
     ECO_RESULT("economy.eco-result", true);
 
     private final String path;
