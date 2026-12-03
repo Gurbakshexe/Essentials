@@ -42,7 +42,12 @@ public final class InvseeListener implements Listener {
             event.setCancelled(true);
             return;
         }
-        manager.markEdited(viewer);
+        // clicks that only change the viewer's own inventory must not write the menu to the target
+        boolean touchesMenu = (rawSlot >= 0 && rawSlot < event.getInventory().getSize())
+                || event.getAction() == InventoryAction.MOVE_TO_OTHER_INVENTORY;
+        if (touchesMenu) {
+            manager.markEdited(viewer);
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -51,13 +56,19 @@ public final class InvseeListener implements Listener {
             return;
         }
         int menuSize = event.getInventory().getSize();
+        boolean touchesMenu = false;
         for (int rawSlot : event.getRawSlots()) {
-            if (rawSlot < menuSize && !InvseeLayout.isEditable(rawSlot)) {
-                event.setCancelled(true);
-                return;
+            if (rawSlot < menuSize) {
+                if (!InvseeLayout.isEditable(rawSlot)) {
+                    event.setCancelled(true);
+                    return;
+                }
+                touchesMenu = true;
             }
         }
-        manager.markEdited(viewer);
+        if (touchesMenu) {
+            manager.markEdited(viewer);
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

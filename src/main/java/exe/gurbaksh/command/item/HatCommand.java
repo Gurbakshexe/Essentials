@@ -5,6 +5,8 @@ import exe.gurbaksh.command.base.PlayerCommand;
 import exe.gurbaksh.config.Message;
 import exe.gurbaksh.util.Permissions;
 import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
@@ -34,6 +36,12 @@ public final class HatCommand extends PlayerCommand {
         hat.setAmount(1);
         ItemStack currentHat = inventory.getHelmet();
         boolean hadHat = currentHat != null && !currentHat.getType().isAir();
+        if (hadHat && player.getGameMode() != GameMode.CREATIVE
+                && currentHat.containsEnchantment(Enchantment.BINDING_CURSE)) {
+            // vanilla does not let a cursed helmet be taken off, so /hat must not either
+            messages().send(player, Message.HAT_CURSED);
+            return false;
+        }
         ItemStack previousHat = hadHat ? currentHat.clone() : null;
 
         if (held.getAmount() > 1) {

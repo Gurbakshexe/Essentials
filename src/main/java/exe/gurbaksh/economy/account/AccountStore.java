@@ -81,7 +81,16 @@ public final class AccountStore {
                 account.rename(safeName);
                 dirty.set(true);
             }
-            names.put(safeName.toLowerCase(Locale.ROOT), uuid);
+            UUID previousOwner = names.put(safeName.toLowerCase(Locale.ROOT), uuid);
+            if (previousOwner != null && !previousOwner.equals(uuid)) {
+                // another player used this name before: it no longer belongs to their account
+                Account previous = accounts.get(previousOwner);
+                if (previous != null && previous.name().equalsIgnoreCase(safeName)) {
+                    previous.rename("");
+                    previous.markDirty();
+                    dirty.set(true);
+                }
+            }
         }
         return account;
     }

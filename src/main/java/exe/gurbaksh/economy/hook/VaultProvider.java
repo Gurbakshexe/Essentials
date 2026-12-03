@@ -33,18 +33,27 @@ public final class VaultProvider implements net.milkbowl.vault.economy.Economy {
         return economy.accounts().getOrCreate(player.getUniqueId(), player.getName());
     }
 
-    @SuppressWarnings("deprecation")
+    /** Cached lookup only: an unknown name must never trigger a blocking web request to Mojang. */
     private OfflinePlayer offline(String name) {
-        return Bukkit.getOfflinePlayer(name);
+        return name == null ? null : Bukkit.getOfflinePlayerIfCached(name);
     }
 
     private Optional<Account> existing(String name) {
         Optional<Account> byName = economy.accounts().findByName(name);
-        return byName.isPresent() ? byName : existing(offline(name));
+        if (byName.isPresent()) {
+            return byName;
+        }
+        OfflinePlayer player = offline(name);
+        return player == null ? Optional.empty() : existing(player);
     }
 
     private Account ensure(String name) {
-        return economy.accounts().findByName(name).orElseGet(() -> ensure(offline(name)));
+        Optional<Account> byName = economy.accounts().findByName(name);
+        if (byName.isPresent()) {
+            return byName.get();
+        }
+        OfflinePlayer player = offline(name);
+        return player == null ? null : ensure(player);
     }
 
     // ---- general --------------------------------------------------------
@@ -109,8 +118,7 @@ public final class VaultProvider implements net.milkbowl.vault.economy.Economy {
     @Override
     public boolean createPlayerAccount(String playerName) {
         boolean isNew = !hasAccount(playerName);
-        ensure(playerName);
-        return isNew;
+        return ensure(playerName) != null && isNew;
     }
 
     @Override
@@ -175,6 +183,9 @@ public final class VaultProvider implements net.milkbowl.vault.economy.Economy {
     // ---- withdraw / deposit --------------------------------------------
 
     private EconomyResponse withdraw(Account account, double amount) {
+        if (account == null) {
+            return new EconomyResponse(0, 0, ResponseType.FAILURE, "Unknown player");
+        }
         if (Double.isNaN(amount) || amount < 0) {
             return new EconomyResponse(0, account.balance(), ResponseType.FAILURE, "Amount must be positive");
         }
@@ -187,6 +198,9 @@ public final class VaultProvider implements net.milkbowl.vault.economy.Economy {
     }
 
     private EconomyResponse deposit(Account account, double amount) {
+        if (account == null) {
+            return new EconomyResponse(0, 0, ResponseType.FAILURE, "Unknown player");
+        }
         if (Double.isNaN(amount) || amount < 0) {
             return new EconomyResponse(0, account.balance(), ResponseType.FAILURE, "Amount must be positive");
         }

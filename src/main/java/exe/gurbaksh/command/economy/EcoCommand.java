@@ -53,7 +53,7 @@ public final class EcoCommand extends BaseCommand {
 
         switch (action) {
             case "give" -> target.deposit(amount);
-            case "take" -> target.set(Math.max(0, target.balance() - amount));
+            case "take" -> target.withdrawUpTo(amount);
             default -> target.set(amount);
         }
         economy.accounts().markDirty();

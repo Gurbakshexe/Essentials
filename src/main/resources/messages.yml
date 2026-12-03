@@ -207,6 +207,7 @@ ping:
 # ----------------------------------------------------------------------
 hat:
   placed: "&aItem placed on your Head."
+  cursed: "&cYou can't swap a helmet with Curse of Binding."
 
 
 # ----------------------------------------------------------------------
@@ -233,6 +234,7 @@ invsee:
   # %player% - the player being viewed
   title: "&8%player%'s Inventory"
   self: "&cYou can't view your own inventory this way."
+  busy: "&cSomeone else is already viewing %player%'s inventory."
 
 enderchest:
   title: "&8Ender Chest"

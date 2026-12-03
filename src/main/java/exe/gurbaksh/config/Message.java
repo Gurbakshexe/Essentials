@@ -99,6 +99,7 @@ public enum Message {
 
     // hat
     HAT_PLACED("hat.placed"),
+    HAT_CURSED("hat.cursed"),
 
     // private messages
     MSG_SENT("msg.sent"),
@@ -124,6 +125,7 @@ public enum Message {
     // menus and titles
     INVSEE_TITLE("invsee.title"),
     INVSEE_SELF("invsee.self"),
+    INVSEE_BUSY("invsee.busy"),
     ENDERCHEST_TITLE("enderchest.title"),
     ANNOUNCEMENT_TITLE("announcement.title"),
 

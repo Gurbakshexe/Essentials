@@ -14,6 +14,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -50,10 +51,24 @@ public final class InvseeManager {
 
     /** Opens the target's inventory for the viewer. Must be called on the viewer's thread. */
     public void open(Player viewer, Player target) {
+        if (isViewedByOther(viewer.getUniqueId(), target.getUniqueId())) {
+            messages.send(viewer, Message.INVSEE_BUSY, "%player%", target.getName());
+            return;
+        }
         Tasks.runOnEntity(plugin, target, () -> {
             ItemStack[] snapshot = InvseeLayout.read(target.getInventory(), settings.invseeFiller());
             Tasks.runOnEntity(plugin, viewer, () -> start(viewer, target, snapshot));
         });
+    }
+
+    /** True if somebody other than this viewer already has the target's inventory open. */
+    private boolean isViewedByOther(UUID viewerId, UUID targetId) {
+        for (Map.Entry<UUID, Session> entry : sessions.entrySet()) {
+            if (!entry.getKey().equals(viewerId) && entry.getValue().target.getUniqueId().equals(targetId)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** True if the inventory is this viewer's open /invsee menu. */
@@ -114,6 +129,10 @@ public final class InvseeManager {
             return;
         }
         UUID viewerId = viewer.getUniqueId();
+        if (isViewedByOther(viewerId, target.getUniqueId())) {
+            messages.send(viewer, Message.INVSEE_BUSY, "%player%", target.getName());
+            return;
+        }
         close(viewerId);
 
         GuiHolder holder = new GuiHolder();
@@ -123,6 +142,7 @@ public final class InvseeManager {
         inventory.setContents(snapshot);
 
         Session session = new Session(holder, inventory, target);
+        session.lastSynced = Arrays.copyOf(snapshot, InvseeLayout.OFF_HAND + 1);
         sessions.put(viewerId, session);
         viewer.openInventory(inventory);
 
@@ -149,9 +169,31 @@ public final class InvseeManager {
         }
     }
 
-    /** Menu to target. */
+    /**
+     * Menu to target. Only slots the viewer changed since the last sync are written, and only if
+     * the target did not change that slot meanwhile (the target wins a conflict). Writing the
+     * whole menu would bring back items the target dropped or used, duplicating them.
+     */
     private void push(Session session) {
-        InvseeLayout.write(session.inventory.getContents(), session.target.getInventory());
+        ItemStack[] menu = session.inventory.getContents();
+        ItemStack[] live = InvseeLayout.readEditable(session.target.getInventory());
+        ItemStack[] base = session.lastSynced;
+        boolean changed = false;
+        for (int slot = 0; slot <= InvseeLayout.OFF_HAND; slot++) {
+            if (InvseeLayout.sameItem(menu[slot], base[slot])) {
+                continue; // the viewer did not touch this slot
+            }
+            if (InvseeLayout.sameItem(live[slot], base[slot])) {
+                live[slot] = menu[slot] == null ? null : menu[slot].clone();
+                changed = true;
+            } else {
+                session.inventory.setItem(slot, live[slot]); // conflict: show the target's item
+            }
+        }
+        if (changed) {
+            InvseeLayout.write(live, session.target.getInventory());
+        }
+        session.lastSynced = InvseeLayout.readEditable(session.target.getInventory());
     }
 
     /** Target to menu, changing only the slots that differ. */
@@ -163,6 +205,7 @@ public final class InvseeManager {
                 session.inventory.setItem(slot, fresh[slot]);
             }
         }
+        session.lastSynced = fresh;
     }
 
     private void close(UUID viewerId) {
@@ -199,6 +242,8 @@ public final class InvseeManager {
         private volatile boolean active = true;
         private volatile boolean dirty;
         private volatile long lastEdit;
+        /** The target's items at the last sync, used to tell who changed a slot. */
+        private volatile ItemStack[] lastSynced;
 
         private Session(GuiHolder holder, Inventory inventory, Player target) {
             this.holder = holder;
