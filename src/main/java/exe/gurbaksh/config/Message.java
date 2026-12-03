@@ -105,6 +105,7 @@ public enum Message {
     MSG_RECEIVED("msg.received"),
     MSG_SPY("msg.spy"),
     MSG_DISABLED("msg.disabled"),
+    MSG_SELF("msg.self"),
     MSG_TOGGLE_ON("msg.toggle-on"),
     MSG_TOGGLE_OFF("msg.toggle-off"),
 

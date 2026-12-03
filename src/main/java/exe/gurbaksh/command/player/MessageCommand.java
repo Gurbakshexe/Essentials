@@ -12,6 +12,7 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -38,10 +39,15 @@ public final class MessageCommand extends PlayerCommand {
         }
         Player target = CommandUtil.findVisiblePlayer(sender, args[0]);
         if (target == null) {
+            // offline, never joined, or vanished: only online players can be messaged
             messages().send(sender, Message.PLAYER_NOT_FOUND);
             return false;
         }
-        if (manager.isDisabled(target.getUniqueId()) && !target.getUniqueId().equals(sender.getUniqueId())) {
+        if (target.getUniqueId().equals(sender.getUniqueId())) {
+            messages().send(sender, Message.MSG_SELF);
+            return false;
+        }
+        if (manager.isDisabled(target.getUniqueId())) {
             messages().send(sender, Message.MSG_DISABLED, "%player%", target.getName());
             return false;
         }
@@ -51,10 +57,8 @@ public final class MessageCommand extends PlayerCommand {
         String targetName = target.getName();
 
         messages().send(sender, Message.MSG_SENT, "%player%", targetName, "%message%", text);
-        if (!target.getUniqueId().equals(sender.getUniqueId())) {
-            Tasks.runOnEntity(context.plugin(), target,
-                    () -> messages().send(target, Message.MSG_RECEIVED, "%player%", senderName, "%message%", text));
-        }
+        Tasks.runOnEntity(context.plugin(), target,
+                () -> messages().send(target, Message.MSG_RECEIVED, "%player%", senderName, "%message%", text));
         for (Player spy : Bukkit.getOnlinePlayers()) {
             if (spy.isOp() && !spy.getUniqueId().equals(sender.getUniqueId()) && !spy.getUniqueId().equals(target.getUniqueId())) {
                 Tasks.runOnEntity(context.plugin(), spy, () -> messages().send(spy, Message.MSG_SPY,
@@ -67,7 +71,9 @@ public final class MessageCommand extends PlayerCommand {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1 && CommandUtil.has(sender, Permissions.MSG)) {
-            return CommandUtil.onlinePlayerNames(sender, args[0]);
+            List<String> names = new ArrayList<>(CommandUtil.onlinePlayerNames(sender, args[0]));
+            names.remove(sender.getName());
+            return names;
         }
         return List.of();
     }
