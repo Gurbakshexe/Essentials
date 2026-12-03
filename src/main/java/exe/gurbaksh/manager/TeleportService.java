@@ -19,6 +19,7 @@ import java.time.Duration;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Teleports players with the countdown used by /spawn and /warp.
@@ -53,6 +54,8 @@ public final class TeleportService {
     private final Messages messages;
     private final CooldownManager cooldowns;
     private final Map<UUID, Pending> pending = new ConcurrentHashMap<>();
+    /** Exact size of {@link #pending}; PlayerMoveEvent reads it instead of ConcurrentHashMap.isEmpty(). */
+    private final AtomicInteger pendingCount = new AtomicInteger();
 
     public TeleportService(Plugin plugin, Settings settings, Messages messages, CooldownManager cooldowns) {
         this.plugin = plugin;
@@ -63,7 +66,27 @@ public final class TeleportService {
 
     /** True while the player is waiting for a teleport (cheap check for hot event handlers). */
     public boolean hasPending() {
-        return !pending.isEmpty();
+        return pendingCount.get() > 0;
+    }
+
+    private void track(UUID id, Pending state) {
+        if (pending.put(id, state) == null) {
+            pendingCount.incrementAndGet();
+        }
+    }
+
+    private Pending untrack(UUID id) {
+        Pending removed = pending.remove(id);
+        if (removed != null) {
+            pendingCount.decrementAndGet();
+        }
+        return removed;
+    }
+
+    private void untrack(UUID id, Pending state) {
+        if (pending.remove(id, state)) {
+            pendingCount.decrementAndGet();
+        }
     }
 
     public boolean isPending(UUID playerId) {
@@ -91,16 +114,16 @@ public final class TeleportService {
         }
 
         Pending state = new Pending(kind, destination, extra, profile.delaySeconds(), player.getLocation());
-        pending.put(player.getUniqueId(), state);
+        track(player.getUniqueId(), state);
         showCountdown(player, kind, profile, state.remaining, extra);
 
         ScheduledTask task = player.getScheduler().runAtFixedRate(plugin,
                 scheduled -> tick(player, state, scheduled),
-                () -> pending.remove(player.getUniqueId(), state),
+                () -> untrack(player.getUniqueId(), state),
                 20L, 20L);
         if (task == null) {
             // the player was removed while the countdown was being set up
-            pending.remove(player.getUniqueId(), state);
+            untrack(player.getUniqueId(), state);
         } else {
             state.task = task;
         }
@@ -109,7 +132,7 @@ public final class TeleportService {
 
     /** Cancels the player's countdown, if any, and tells them why. */
     public void cancel(Player player, Message reason) {
-        Pending state = pending.remove(player.getUniqueId());
+        Pending state = untrack(player.getUniqueId());
         if (state == null) {
             return;
         }
@@ -124,7 +147,7 @@ public final class TeleportService {
 
     /** Forgets the countdown of a player who left. */
     public void forget(UUID playerId) {
-        Pending state = pending.remove(playerId);
+        Pending state = untrack(playerId);
         if (state != null) {
             state.stop();
         }
@@ -135,6 +158,7 @@ public final class TeleportService {
             state.stop();
         }
         pending.clear();
+        pendingCount.set(0);
     }
 
     /** True when the player has moved to another block (or world) since the countdown started. */
@@ -164,7 +188,7 @@ public final class TeleportService {
         state.remaining--;
         TeleportProfile profile = profile(teleport, state.kind);
         if (state.remaining <= 0) {
-            pending.remove(player.getUniqueId(), state);
+            untrack(player.getUniqueId(), state);
             scheduled.cancel();
             teleportNow(player, state.kind, profile, state.destination, state.extra);
         } else {

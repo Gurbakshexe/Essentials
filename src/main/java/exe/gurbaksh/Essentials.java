@@ -75,6 +75,7 @@ import exe.gurbaksh.manager.WarpManager;
 import exe.gurbaksh.storage.Database;
 import exe.gurbaksh.util.MenuOpener;
 import exe.gurbaksh.util.Permissions;
+import exe.gurbaksh.util.Tasks;
 import org.bukkit.GameMode;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.command.TabExecutor;
@@ -110,6 +111,8 @@ public final class Essentials extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        // Detect Folia now, so the class lookup does not happen on the first player join.
+        Tasks.isFolia();
         this.settings = new Settings(this);
         this.messages = new Messages(this);
         this.database = new Database(this);

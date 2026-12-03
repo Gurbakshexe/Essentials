@@ -16,6 +16,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Keeps track of vanished players and applies the visibility rules.
@@ -30,6 +31,8 @@ public final class VanishManager {
     private final Settings settings;
     private final NamespacedKey vanishKey;
     private final Set<UUID> vanished = ConcurrentHashMap.newKeySet();
+    /** Exact size of {@link #vanished}; reading it is far cheaper than ConcurrentHashMap.isEmpty(). */
+    private final AtomicInteger vanishedCount = new AtomicInteger();
 
     public VanishManager(Plugin plugin, Settings settings) {
         this.plugin = plugin;
@@ -48,7 +51,7 @@ public final class VanishManager {
 
     /** True if anybody is vanished (cheap check used by hot paths). */
     public boolean hasVanished() {
-        return !vanished.isEmpty();
+        return vanishedCount.get() > 0;
     }
 
     /** Ids of all vanished online players (a copy, safe to use from any thread). */
@@ -68,16 +71,28 @@ public final class VanishManager {
         return names;
     }
 
+    private void markVanished(UUID id) {
+        if (vanished.add(id)) {
+            vanishedCount.incrementAndGet();
+        }
+    }
+
+    private void unmarkVanished(UUID id) {
+        if (vanished.remove(id)) {
+            vanishedCount.decrementAndGet();
+        }
+    }
+
     /** Vanishes or reveals the player. Must be called on the player's thread. */
     public void setVanished(Player player, boolean vanish) {
         PersistentDataContainer data = player.getPersistentDataContainer();
         if (vanish) {
-            vanished.add(player.getUniqueId());
+            markVanished(player.getUniqueId());
             if (settings.vanish().persist()) {
                 data.set(vanishKey, PersistentDataType.BYTE, (byte) 1);
             }
         } else {
-            vanished.remove(player.getUniqueId());
+            unmarkVanished(player.getUniqueId());
             data.remove(vanishKey);
         }
         updateViewers(player);
@@ -89,7 +104,7 @@ public final class VanishManager {
         PersistentDataContainer data = player.getPersistentDataContainer();
         if (data.has(vanishKey, PersistentDataType.BYTE)) {
             if (allowed && settings.vanish().persist()) {
-                vanished.add(player.getUniqueId());
+                markVanished(player.getUniqueId());
             } else {
                 // persistence is off, or the permission was removed while vanished
                 data.remove(vanishKey);
@@ -112,7 +127,7 @@ public final class VanishManager {
 
     /** Forgets the runtime state of a leaving player (the saved state stays on the player). */
     public void handleQuit(Player player) {
-        vanished.remove(player.getUniqueId());
+        unmarkVanished(player.getUniqueId());
     }
 
     /** Re-applies saved state to everybody already online (used when the plugin is enabled at runtime). */
