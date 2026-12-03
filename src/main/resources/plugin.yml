@@ -1,0 +1,291 @@
+name: Essentials
+main: exe.gurbaksh.Essentials
+version: '${project.version}'
+api-version: '1.21'
+author: Gurbaksh
+folia-supported: true
+softdepend: [Vault, PlaceholderAPI]
+
+commands:
+  anvil:
+    usage: /<command>
+  grindstone:
+    usage: /<command>
+  craft:
+    usage: /<command>
+  smithingtable:
+    usage: /<command>
+  loom:
+    usage: /<command>
+  stonecutter:
+    usage: /<command>
+  cartographytable:
+    usage: /<command>
+  enderchest:
+    aliases: [ec]
+    usage: /<command>
+  message:
+    aliases: [msg]
+    usage: /<command> <player> <message>
+  messagetoggle:
+    aliases: [msgtoggle]
+    usage: /<command>
+  disposal:
+    aliases: [trash]
+    usage: /<command>
+  invsee:
+    usage: /<command> <player>
+  repair:
+    usage: /<command> [all] [player]
+  itemrename:
+    aliases: [ie]
+    usage: /<command> <name>
+  hat:
+    usage: /<command>
+  heal:
+    usage: /<command> [player]
+  feed:
+    usage: /<command> [player]
+  clear:
+    usage: /<command> [player]
+  ping:
+    usage: /<command> [player]
+  vanish:
+    aliases: [v]
+    usage: /<command>
+  nightvision:
+    aliases: [nv]
+    usage: /<command>
+  gamemode:
+    aliases: [gm]
+    usage: /<command> <creative|survival|adventure|spectator> [player]
+  day:
+    usage: /<command>
+  night:
+    usage: /<command>
+  sun:
+    usage: /<command>
+  rain:
+    usage: /<command>
+  gmc:
+    usage: /<command>
+  gms:
+    usage: /<command>
+  gmsp:
+    usage: /<command>
+  gma:
+    usage: /<command>
+  fly:
+    usage: /<command> [player]
+  flyspeed:
+    usage: /<command> <level>
+  walkspeed:
+    usage: /<command> <level>
+  back:
+    usage: /<command>
+  setspawn:
+    usage: /<command>
+  delspawn:
+    usage: /<command>
+  spawn:
+    usage: /<command>
+  setwarp:
+    usage: /<command> <name>
+  delwarp:
+    usage: /<command> <name>
+  warp:
+    usage: /<command> [name]
+  balance:
+    aliases: [bal, money]
+    usage: /<command> [player]
+  pay:
+    usage: /<command> <player> <amount>
+  eco:
+    usage: /<command> <give|take|set> <player> <amount>
+  payments:
+    usage: /<command>
+  payalerts:
+    usage: /<command>
+  payconfirm:
+    usage: /<command>
+  announcement:
+    aliases: [announce]
+    usage: /<command> <text>
+  essentials:
+    usage: /<command> reload
+
+permissions:
+  essentials.*:
+    default: op
+    children:
+      essentials.anvil: true
+      essentials.grindstone: true
+      essentials.craft: true
+      essentials.smithingtable: true
+      essentials.loom: true
+      essentials.stonecutter: true
+      essentials.cartographytable: true
+      essentials.enderchest: true
+      essentials.invsee: true
+      essentials.msg: true
+      essentials.msgtoggle: true
+      essentials.disposal: true
+      essentials.repair: true
+      essentials.repair.all: true
+      essentials.repair.all.others: true
+      essentials.itemrename: true
+      essentials.hat: true
+      essentials.heal: true
+      essentials.heal.others: true
+      essentials.feed: true
+      essentials.feed.others: true
+      essentials.clear: true
+      essentials.clear.others: true
+      essentials.ping: true
+      essentials.ping.others: true
+      essentials.vanish: true
+      essentials.nightvision: true
+      essentials.gmc: true
+      essentials.gms: true
+      essentials.gmsp: true
+      essentials.gma: true
+      essentials.gamemode.others: true
+      essentials.day: true
+      essentials.night: true
+      essentials.sun: true
+      essentials.rain: true
+      essentials.fly: true
+      essentials.fly.others: true
+      essentials.flyspeed: true
+      essentials.walkspeed: true
+      essentials.back: true
+      essentials.spawn: true
+      essentials.setspawn: true
+      essentials.delspawn: true
+      essentials.warp: true
+      essentials.setwarp: true
+      essentials.delwarp: true
+      essentials.balance: true
+      essentials.balance.others: true
+      essentials.pay: true
+      essentials.payments: true
+      essentials.payalerts: true
+      essentials.payconfirm: true
+      essentials.eco: true
+      essentials.announcement: true
+      essentials.reload: true
+      essentials.cooldown.bypass: true
+  essentials.anvil:
+    default: op
+  essentials.grindstone:
+    default: op
+  essentials.craft:
+    default: op
+  essentials.smithingtable:
+    default: op
+  essentials.loom:
+    default: op
+  essentials.stonecutter:
+    default: op
+  essentials.cartographytable:
+    default: op
+  essentials.enderchest:
+    default: op
+  essentials.invsee:
+    default: op
+  essentials.msg:
+    default: true
+  essentials.msgtoggle:
+    default: true
+  essentials.disposal:
+    default: op
+  essentials.repair:
+    default: op
+  essentials.repair.all:
+    default: op
+  essentials.repair.all.others:
+    default: op
+  essentials.itemrename:
+    default: op
+  essentials.hat:
+    default: op
+  essentials.heal:
+    default: op
+  essentials.heal.others:
+    default: op
+  essentials.feed:
+    default: op
+  essentials.feed.others:
+    default: op
+  essentials.clear:
+    default: op
+  essentials.clear.others:
+    default: op
+  essentials.ping:
+    default: op
+  essentials.ping.others:
+    default: op
+  essentials.vanish:
+    default: op
+  essentials.nightvision:
+    default: op
+  essentials.gmc:
+    default: op
+  essentials.gms:
+    default: op
+  essentials.gmsp:
+    default: op
+  essentials.gma:
+    default: op
+  essentials.gamemode.others:
+    default: op
+  essentials.day:
+    default: op
+  essentials.night:
+    default: op
+  essentials.sun:
+    default: op
+  essentials.rain:
+    default: op
+  essentials.fly:
+    default: op
+  essentials.fly.others:
+    default: op
+  essentials.flyspeed:
+    default: op
+  essentials.walkspeed:
+    default: op
+  essentials.back:
+    default: op
+  essentials.spawn:
+    default: op
+  essentials.setspawn:
+    default: op
+  essentials.delspawn:
+    default: op
+  essentials.warp:
+    default: op
+  essentials.setwarp:
+    default: op
+  essentials.delwarp:
+    default: op
+  essentials.balance:
+    default: true
+  essentials.balance.others:
+    default: op
+  essentials.pay:
+    default: true
+  essentials.payments:
+    default: true
+  essentials.payalerts:
+    default: true
+  essentials.payconfirm:
+    default: true
+  essentials.eco:
+    default: op
+  essentials.announcement:
+    default: op
+  essentials.reload:
+    default: op
+  essentials.cooldown.bypass:
+    default: op

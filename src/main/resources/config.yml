@@ -1,0 +1,374 @@
+# ======================================================================
+#  Essentials - config.yml
+#
+#  Settings for the plugin. Run  /essentials reload  after editing (it reloads config.yml and messages.yml).
+#  Every message (and the chat prefix) is in messages.yml.
+# ======================================================================
+
+
+# ----------------------------------------------------------------------
+#  Cooldowns
+# ----------------------------------------------------------------------
+#  Seconds a player has to wait before using the command again.
+#  0 = no cooldown. Decimals are allowed (for example 2.5).
+#  Operators and players with essentials.cooldown.bypass are never affected.
+#  A command that fails (nothing to repair, player not found...) does not start its cooldown.
+cooldowns:
+  # menus
+  anvil: 0
+  grindstone: 0
+  craft: 0
+  smithingtable: 0
+  loom: 0
+  stonecutter: 0
+  cartographytable: 0
+  enderchest: 0
+  invsee: 0
+  msg: 0
+  msgtoggle: 0
+  disposal: 0
+  # items
+  repair: 5
+  repair-all: 5
+  itemrename: 0
+  hat: 0
+  # world
+  day: 0
+  night: 0
+  sun: 0
+  rain: 0
+  # player state
+  heal: 5
+  feed: 5
+  clear: 0
+  ping: 0
+  vanish: 0
+  nightvision: 0
+  gamemode: 0
+  gmc: 0
+  gms: 0
+  gmsp: 0
+  gma: 0
+  # movement
+  fly: 0
+  flyspeed: 0
+  walkspeed: 0
+  back: 5
+  # spawn and warps (this is the wait between two uses, the countdown before the
+  # teleport is set in the spawn and warp sections below)
+  setspawn: 0
+  delspawn: 0
+  spawn: 0
+  setwarp: 0
+  delwarp: 0
+  warp: 0
+  # economy
+  balance: 0
+  pay: 0
+  # admin
+  announcement: 0
+
+
+# ----------------------------------------------------------------------
+#  Welcome message
+# ----------------------------------------------------------------------
+#  Shown when a player joins. The text is welcome.message (and welcome.first-join for a
+#  player's very first join) in messages.yml.
+welcome:
+  enabled: true
+  # true = the vanilla "<player> joined the game" message is removed and the welcome message
+  # takes its place. false = both are shown.
+  replace-vanilla-join-message: true
+  # Who sees the message: EVERYONE (all online players, like a join message) or PLAYER (only
+  # the player who joined; with replace-vanilla-join-message: true the others then see nothing).
+  audience: EVERYONE
+  # Where it is shown: Chat, ActionBar, Title (big text) or Subtitle (small text).
+  display: Chat
+  # Ticks to wait after the join before showing it (20 ticks = 1 second). A small delay such as 10
+  # makes sure a title or action bar is not lost while the joining player's screen is still loading.
+  delay-ticks: 0
+  # Timing of the Title and Subtitle display, in ticks.
+  title:
+    fade-in-ticks: 10
+    stay-ticks: 60
+    fade-out-ticks: 20
+
+
+# ----------------------------------------------------------------------
+#  /spawn, /setspawn and /delspawn
+# ----------------------------------------------------------------------
+#  The countdown message is spawn.teleporting in messages.yml, %timer% is the
+#  number of seconds left. Permissions: essentials.spawn, essentials.setspawn, essentials.delspawn
+spawn:
+  # Seconds the player waits before being teleported. 0 = teleport instantly.
+  delay-seconds: 5
+  # Where the countdown message is shown: Chat, ActionBar, Title (big text) or Subtitle (small text).
+  display: Chat
+  # Sounds. Use a Minecraft sound name (block.note_block.pling) or the enum style (BLOCK_NOTE_BLOCK_PLING).
+  # enabled: false switches a sound off. volume 0 to 10, pitch 0.5 to 2.
+  sounds:
+    # played every second of the countdown
+    countdown:
+      enabled: true
+      sound: block.note_block.hat
+      volume: 1.0
+      pitch: 1.0
+    # played when the player arrives
+    teleport:
+      enabled: true
+      sound: entity.enderman.teleport
+      volume: 1.0
+      pitch: 1.0
+    # played when the teleport is cancelled
+    cancel:
+      enabled: true
+      sound: block.note_block.bass
+      volume: 1.0
+      pitch: 1.0
+
+
+# ----------------------------------------------------------------------
+#  First join
+# ----------------------------------------------------------------------
+#  true  = a player who joins the server for the very first time is teleported to the spawn
+#          set with /setspawn automatically (no countdown). Does nothing while no spawn is set.
+#  false = new players start at the normal world spawn.
+first-join-spawn: true
+
+
+# ----------------------------------------------------------------------
+#  /warp, /setwarp and /delwarp
+# ----------------------------------------------------------------------
+#  The countdown message is warp.teleporting in messages.yml, %timer% is the
+#  number of seconds left. Permissions: essentials.warp, essentials.setwarp, essentials.delwarp
+warp:
+  delay-seconds: 5
+  # Chat, ActionBar, Title or Subtitle
+  display: Chat
+  sounds:
+    countdown:
+      enabled: true
+      sound: block.note_block.hat
+      volume: 1.0
+      pitch: 1.0
+    teleport:
+      enabled: true
+      sound: entity.enderman.teleport
+      volume: 1.0
+      pitch: 1.0
+    cancel:
+      enabled: true
+      sound: block.note_block.bass
+      volume: 1.0
+      pitch: 1.0
+
+
+# ----------------------------------------------------------------------
+#  Teleport countdown (shared by /spawn and /warp)
+# ----------------------------------------------------------------------
+teleport:
+  # Cancel the countdown when the player moves to another block.
+  cancel-on-move: true
+  # Cancel the countdown when the player takes damage.
+  cancel-on-damage: true
+  # true = operators and players with essentials.cooldown.bypass teleport instantly (no countdown).
+  bypass-delay: false
+  # Timing of the Title and Subtitle display, in ticks (20 ticks = 1 second).
+  title:
+    fade-in-ticks: 0
+    stay-ticks: 25
+    fade-out-ticks: 5
+
+
+# ----------------------------------------------------------------------
+#  /enderchest (/ec) and placed ender chests
+# ----------------------------------------------------------------------
+#  The rows and the title (messages.yml: enderchest.title) apply to the /enderchest command and
+#  to ender chest blocks that players right-click.
+enderchest:
+  # Number of rows, from 1 to 6.
+  # The first 3 rows are the vanilla ender chest, so ender chest blocks show the same items.
+  # Rows 4 to 6 are extra storage that only /enderchest can reach.
+  # Lowering the rows never deletes items: they come back when you raise it again.
+  rows: 3
+
+
+# ----------------------------------------------------------------------
+#  /invsee
+# ----------------------------------------------------------------------
+invsee:
+  # Item used to fill the unused slots of the menu (any item name from the Minecraft item list).
+  filler-item: GRAY_STAINED_GLASS_PANE
+
+
+# ----------------------------------------------------------------------
+#  /flyspeed and /walkspeed
+# ----------------------------------------------------------------------
+speed:
+  # Level 1 is the normal Minecraft speed, this level is the fastest the game allows (2 to 100).
+  max-level: 10
+
+
+# ----------------------------------------------------------------------
+#  /announcement (/announce)
+# ----------------------------------------------------------------------
+#  The title text is in messages.yml (announcement.title). All values are in ticks (20 ticks = 1 second).
+announcement:
+  fade-in-ticks: 10
+  stay-ticks: 70
+  fade-out-ticks: 20
+  # Sound played to every online player when an announcement is sent.
+  # Use a Minecraft sound name (block.note_block.pling) or the enum style (BLOCK_NOTE_BLOCK_PLING).
+  # enabled: false switches it off. volume 0 to 10, pitch 0.5 to 2.
+  sound:
+    enabled: true
+    sound: block.note_block.pling
+    volume: 1.0
+    pitch: 1.0
+
+
+# ----------------------------------------------------------------------
+#  /vanish
+# ----------------------------------------------------------------------
+#  Players with essentials.vanish (and operators) can see vanished players.
+#  Everybody else cannot see them at all: not in the world, not in the tab list,
+#  not in commands, not in the server list.
+vanish:
+  # Stay vanished after logging out and back in (and after server restarts).
+  persist-across-relogs: true
+  # Hide the join and quit messages of vanished players.
+  hide-join-quit-messages: true
+  # Hide the death messages of vanished players.
+  hide-death-messages: true
+  # Hide the advancement messages of vanished players.
+  hide-advancement-messages: true
+  # Remove vanished players from tab completion for players who cannot see them.
+  hide-from-tab-complete: true
+  # The vanilla /list command does not show vanished players to players who cannot see them
+  # (the answer text is vanish.list in messages.yml).
+  hide-from-list-command: true
+  # Vanished players are not counted or listed in the server list (multiplayer screen).
+  hide-from-server-list: true
+  # Commands from the list below answer "player not found" when the target is a vanished player.
+  block-commands-targeting-vanished: true
+  # Command names (without the slash) that need an online target player.
+  targeted-commands:
+    - msg
+    - tell
+    - w
+    - whisper
+    - pm
+    - m
+    - t
+    - tp
+    - teleport
+    - tphere
+    - tpa
+    - tpahere
+  # Mobs never target a vanished player.
+  prevent-mob-targeting: true
+  # Vanished players do not pick up items and arrows.
+  prevent-item-pickup: true
+  # Vanished players do not pick up experience orbs.
+  prevent-experience-pickup: true
+  # Vanished players do not trigger pressure plates, tripwires and do not trample farmland.
+  prevent-physical-triggers: true
+  # Sculk sensors, sculk shriekers and wardens do not notice vanished players.
+  prevent-sculk-vibrations: true
+
+
+# ----------------------------------------------------------------------
+#  /nightvision
+# ----------------------------------------------------------------------
+night-vision:
+  # Effect level shown to the game (0 = level I). 0 to 255.
+  amplifier: 0
+  show-particles: false
+  show-icon: true
+
+
+# ----------------------------------------------------------------------
+#  /heal and /feed
+# ----------------------------------------------------------------------
+heal:
+  # Put out fire when healing.
+  extinguish-fire: true
+
+feed:
+  # Food level to set (0 to 20).
+  food-level: 20
+  # Saturation to set (0 to 20).
+  saturation: 20.0
+
+
+# ----------------------------------------------------------------------
+#  /itemrename (/ie)
+# ----------------------------------------------------------------------
+itemrename:
+  # Longest allowed name, counted without colour codes. 0 = no limit.
+  max-length: 50
+  # Item names are italic by default in Minecraft. true removes the italics
+  # (players can still add them with &o).
+  remove-italic: true
+
+
+# ----------------------------------------------------------------------
+#  Economy: /balance, /pay, /eco, /payments, /payalerts, /payconfirm
+# ----------------------------------------------------------------------
+#  Balances are whole numbers. Amounts can be typed with suffixes: 5k, 2.5m, 1b, 3t.
+#  All economy texts (chat messages, menu title and item names) are in messages.yml (economy section).
+#  Players' balances are saved in plugins/Essentials/Data/players.yml.
+#  The economy registers itself with Vault and PlaceholderAPI when they are installed.
+economy:
+  # Money a player starts with the first time they join.
+  start-balance: 0
+
+  # How often the balances are written to disk, in seconds (30 or more). The write happens off
+  # the main thread and is skipped when nothing changed. Everything is also saved on shutdown.
+  save-interval-seconds: 300
+
+  pay:
+    # false switches /pay off for everybody.
+    enabled: true
+    # Smallest amount that can be sent. Stops spam-paying of tiny sums.
+    minimum: 1
+
+    # The confirmation screen. Only shown to players who asked for it with /payconfirm.
+    confirm-menu:
+      enabled: true
+      # Rows of the screen, 1 to 6.
+      rows: 3
+      # Slot numbers, counted from 0 at the top left.
+      cancel-slot: 11
+      subject-slot: 13
+      confirm-slot: 15
+      # Clicks arriving this soon (milliseconds) after the screen opened are ignored,
+      # the confirm button sits where the chat line was.
+      guard-millis: 300
+      # Items of the screen (any item name from the Minecraft item list; AIR for the filler = no filler).
+      items:
+        filler: AIR
+        cancel: RED_STAINED_GLASS_PANE
+        subject: PAPER
+        confirm: LIME_STAINED_GLASS_PANE
+
+
+# ----------------------------------------------------------------------
+#  Chat format
+# ----------------------------------------------------------------------
+#  Format of public chat. Leave it empty ('') to keep the server's own chat format.
+#  %player% - the sender's name, %chat% - the message,
+#  %prefix% / %suffix% - from your permission plugin through Vault (empty without Vault),
+#  and ANY PlaceholderAPI placeholder, for example %eternal_tags% or %luckperms_prefix%.
+#  Colours: &a, &l ... and hex &#fcba03.
+chat-format: '%prefix%%player% &7▶ %chat%'
+
+# ----------------------------------------------------------------------
+#  /disposal (/trash)
+# ----------------------------------------------------------------------
+#  Everything put into the menu is destroyed when it is closed.
+disposal:
+  # Rows of the menu, 1 to 6 (3 rows = 27 slots).
+  rows: 3
+  # Title of the menu (colour codes work).
+  title: '&8Disposal'

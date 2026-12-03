@@ -1,0 +1,330 @@
+# ======================================================================
+#  Essentials - messages.yml
+#
+#  Every message the plugin sends. Run  /essentials reload  after editing.
+#
+#  Colours:       legacy codes (&a, &c, &l ...) and hex codes (&#RRGGBB) both work.
+#  Placeholders:  written like %player%. They only work in the messages
+#                 that list them in a comment.
+#  Disable:       set a message to "" (empty) and it is not sent at all.
+# ======================================================================
+
+
+# ----------------------------------------------------------------------
+#  Prefix
+# ----------------------------------------------------------------------
+#  Added in front of every chat message the plugin sends (not menu or title texts).
+prefix:
+  enabled: true
+  text: "&#00B5FF&lESSENTIALS &7▶ "
+
+
+# ----------------------------------------------------------------------
+#  General
+# ----------------------------------------------------------------------
+general:
+  no-permission: "&cYou don't have Permission."
+  players-only: "&cOnly players can use this command."
+  player-not-found: "&cThat player is not online."
+  # %usage%  - the command and its arguments, for example /heal [player]
+  usage: "&cUsage: %usage%"
+  # %time%   - seconds left on the cooldown
+  cooldown: "&cThe Command is under Cooldown."
+  must-hold-item: "&cYou must hold an item in your hand."
+  menu-failed: "&cThis menu could not be opened on this server version."
+  reload-success: "&aConfiguration Reload Successfully."
+  # %error% - the reason the reload failed
+  reload-failed: "&cReload failed: %error%"
+
+
+# ----------------------------------------------------------------------
+#  Welcome message (replaces the vanilla join message, see welcome in config.yml)
+# ----------------------------------------------------------------------
+#  Placeholders: %player% - the player who joined, %online% - players online, %max% - player limit.
+#  Where it is shown (Chat, ActionBar, Title or Subtitle) and who sees it is set in config.yml.
+#  Set a message to "" to show nothing (with welcome.replace-vanilla-join-message: true
+#  this also hides the vanilla join message).
+welcome:
+  message: "&e%player% &7joined the server."
+  # Used instead of the message above the first time a player ever joins. "" = use the normal message.
+  first-join: "&e%player% &7joined for the first time."
+
+
+# ----------------------------------------------------------------------
+#  /repair and /repair all [player]
+# ----------------------------------------------------------------------
+repair:
+  item: "&aSuccessfully Repaired Item."
+  all: "&aSuccessfully repaired all the Items."
+  # %player% - the player whose items were repaired
+  all-other: "&aSuccessfully repaired all the Items of %player%."
+  nothing-to-repair-other: "&c%player% doesn't have any items that need repairing."
+  cannot-repair: "&cThis item can't be repaired."
+  nothing-to-repair: "&cYou don't have any items that need repairing."
+
+
+# ----------------------------------------------------------------------
+#  /heal, /feed and /clear
+# ----------------------------------------------------------------------
+heal:
+  self: "&aYou have been Healed."
+  # %player% - the player that was healed
+  other: "&a%player% have been Healed."
+
+feed:
+  self: "&aYou have been Saturated."
+  # %player% - the player that was fed
+  other: "&a%player% have been Saturated."
+
+clear:
+  self: "&aYour Inventory has been Cleared."
+  # %player% - the player whose inventory was cleared
+  other: "&a%player%'s Inventory has been Cleared."
+
+
+# ----------------------------------------------------------------------
+#  /back
+# ----------------------------------------------------------------------
+back:
+  teleported: "&aYou have been Teleported."
+  failed: "&cThe teleport could not be completed."
+  no-death-location: "&cYou don't have a death location to go back to."
+
+
+# ----------------------------------------------------------------------
+#  /vanish
+# ----------------------------------------------------------------------
+vanish:
+  enabled: "&aYou have been Vanished."
+  disabled: "&cYou are Now Visible."
+  # Answer of the vanilla /list command for players who cannot see vanished players
+  # %online% - players online (without vanished ones), %max% - player limit, %players% - their names
+  list: "&fThere are %online% of a max of %max% players online: %players%"
+
+
+# ----------------------------------------------------------------------
+#  /gamemode, /gmc, /gms, /gmsp and /gma
+# ----------------------------------------------------------------------
+gamemode:
+  creative: "&aYour Gamemode is now Creative."
+  survival: "&aYour Gamemode is now Survival."
+  spectator: "&aYour Gamemode is now Spectator."
+  adventure: "&aYour Gamemode is now Adventure."
+  # Sent when the player is already in that game mode
+  already-creative: "&cYou are already in Creative."
+  already-survival: "&cYou are already in Survival."
+  already-spectator: "&cYou are already in Spectator."
+  already-adventure: "&cYou are already in Adventure."
+  # /gamemode <mode> <player> - the player gets the messages above, the sender gets these.
+  # %player% - the player that was changed, %mode% - Creative, Survival, Spectator or Adventure
+  changed-other: "&a%player%'s Gamemode is now %mode%."
+  already-other: "&c%player% is already in %mode%."
+  invalid-mode: "&cUnknown game mode. Use creative, survival, adventure or spectator."
+
+
+# ----------------------------------------------------------------------
+#  /day, /night, /sun and /rain
+# ----------------------------------------------------------------------
+time:
+  day: "&aTime set to Day."
+  night: "&aTime set to Night."
+
+weather:
+  sun: "&aWeather set to Clear."
+  rain: "&aWeather set to Rain."
+
+
+# ----------------------------------------------------------------------
+#  /spawn, /setspawn and /delspawn
+# ----------------------------------------------------------------------
+spawn:
+  set: "&aSpawn has been set."
+  deleted: "&cSpawn has been deleted."
+  not-set: "&cSpawn is not set."
+  # %timer% - seconds left. Shown every second of the countdown, in Chat, ActionBar,
+  # Title or Subtitle (config.yml: spawn.display). ActionBar, Title and Subtitle never get the prefix.
+  teleporting: "&aTeleporting in %timer% Seconds."
+  teleported: "&aYou have been Teleported."
+
+
+# ----------------------------------------------------------------------
+#  /warp, /setwarp and /delwarp
+# ----------------------------------------------------------------------
+warp:
+  # %warp% - the name of the warp
+  set: "&aWarp %warp% has been set."
+  deleted: "&cWarp %warp% has been deleted."
+  not-found: "&cThe warp %warp% does not exist."
+  invalid-name: "&cA warp name can only contain letters, numbers, - and _ (up to 32 characters)."
+  # %warps% - the names of all warps
+  list: "&aWarps: &f%warps%"
+  none: "&cThere are no warps yet."
+  # %timer% - seconds left, %warp% - the name of the warp
+  # (config.yml: warp.display chooses Chat, ActionBar, Title or Subtitle)
+  teleporting: "&aTeleporting in %timer% Seconds."
+  # %warp% - the name of the warp
+  teleported: "&aYou have been Teleported."
+
+
+# ----------------------------------------------------------------------
+#  Teleport countdown (/spawn and /warp)
+# ----------------------------------------------------------------------
+teleport:
+  cancelled-moved: "&cTeleport cancelled because you moved."
+  cancelled-damage: "&cTeleport cancelled because you took damage."
+  already-pending: "&cYou are already teleporting."
+  world-missing: "&cThe world of that location is not loaded."
+
+
+# ----------------------------------------------------------------------
+#  /fly, /flyspeed and /walkspeed
+# ----------------------------------------------------------------------
+fly:
+  enabled: "&aYou can now Fly."
+  disabled: "&cYou can no longer Fly."
+  # %player% - the player that was changed
+  enabled-other: "&a%player% can now Fly."
+  disabled-other: "&c%player% can no longer Fly."
+
+speed:
+  # %speed% - the level that was set
+  fly: "&aYour Fly Speed has been set to %speed%."
+  walk: "&aYour Walk Speed has been set to %speed%."
+
+
+# ----------------------------------------------------------------------
+#  /ping
+# ----------------------------------------------------------------------
+ping:
+  # %ping% - latency in milliseconds
+  self: "&aYour Ping is %ping%ms"
+  # %player% - the other player, %ping% - their latency
+  other: "&a%player%'s Ping is %ping%ms"
+
+
+# ----------------------------------------------------------------------
+#  /hat
+# ----------------------------------------------------------------------
+hat:
+  placed: "&aItem placed on your Head."
+
+
+# ----------------------------------------------------------------------
+#  /itemrename
+# ----------------------------------------------------------------------
+itemrename:
+  renamed: "&aYour item has been Renamed."
+  # %max% - the longest allowed name
+  too-long: "&cThat name is too long. The maximum is %max% characters."
+
+
+# ----------------------------------------------------------------------
+#  /nightvision
+# ----------------------------------------------------------------------
+nightvision:
+  enabled: "&aNight Vision has been enabled."
+  disabled: "&cNight Vision has been disabled."
+
+
+# ----------------------------------------------------------------------
+#  /invsee and /enderchest (menu titles)
+# ----------------------------------------------------------------------
+invsee:
+  # %player% - the player being viewed
+  title: "&8%player%'s Inventory"
+  self: "&cYou can't view your own inventory this way."
+
+enderchest:
+  title: "&8Ender Chest"
+
+
+# ----------------------------------------------------------------------
+#  /announcement (/announce)
+# ----------------------------------------------------------------------
+announcement:
+  # Big title shown on screen. The text after the command is shown as the subtitle.
+  title: "&#00CBFF&lANNOUNCEMENT"
+
+
+# ----------------------------------------------------------------------
+#  Economy: /balance, /pay, /eco, /payments, /payalerts, /payconfirm
+# ----------------------------------------------------------------------
+#  Amounts are pre-formatted (1.2K, 3.4M), so do not add your own thousand separators.
+#  Placeholders: %player% %amount% %balance% %minimum% %input% %error% (see each message).
+economy:
+  # The economy has its own prefix, separate from the general prefix at the top of this file.
+  prefix-enabled: true
+  prefix: '&#00B5FF&lECONOMY &7▶ '
+
+  # %balance%
+  balance-self: '&fYou have &#6BFF00$%balance%'
+  # %player% %balance%
+  balance-other: '&f%player% has &#6BFF00$%balance%'
+
+  # %player% %amount%
+  pay-sent: '&fYou sent &#6BFF00$%amount% &fto &#00B5FF%player%&f.'
+  # %player% %amount%
+  pay-received: '&fYou received &#6BFF00$%amount% &ffrom &#00B5FF%player%&f.'
+  # The receiver switched payments off with /payments. %player%
+  pay-blocked: '&#FF2121%player% is not accepting payments.'
+  # The sender clicked CANCEL on the confirmation screen.
+  pay-cancelled: '&#FF2121Payment cancelled.'
+
+  # /payments - whether money reaches this player at all.
+  payments-on: '&fIncoming payments: &#71F521On'
+  payments-off: '&fIncoming payments: &#FF2121Off'
+  # /payalerts - the money still arrives either way, only the line goes.
+  payalerts-on: '&fPayment alerts: &#71F521On'
+  payalerts-off: '&fPayment alerts: &#FF2121Off'
+  # /payconfirm - a screen before you send.
+  payconfirm-on: '&fAsk before paying: &#71F521On'
+  payconfirm-off: '&fAsk before paying: &#FF2121Off'
+
+  # %balance% - the balance of the sender
+  pay-insufficient: '&#FF2121You cannot afford that. &7(you have $%balance%)'
+  # %minimum%
+  pay-too-small: '&#FF2121The smallest amount you can send is $%minimum%.'
+  pay-self: '&#FF2121You cannot pay yourself.'
+  pay-disabled: '&#FF2121Paying is currently disabled.'
+  pay-usage: '&7Use &f/pay <player> <amount>&7. Suffixes work: 5k, 2.5m, 1b'
+
+  # %player% - the name that was typed
+  unknown-player: '&#FF2121No player called %player% has ever joined.'
+  console-needs-player: '&#FF2121Console must name a player.'
+  # %input% - the text that was typed
+  invalid-amount: '&#FF2121"%input%" is not a valid amount. Try 500, 5k or 2.5m.'
+
+  eco-usage: '&7/eco <give|take|set> <player> <amount>'
+  # %player% %balance%
+  eco-result: '&f%player% now has &#6BFF00$%balance%'
+
+  # The confirmation screen (layout and items are in config.yml: economy.pay.confirm-menu).
+  # %player% - the receiver, %amount% - the sum
+  confirm-menu:
+    title: '☀ Pay Confirm'
+    cancel:
+      name: '&#FF2121&lCANCEL'
+      lore:
+        - '&#FF2121▶ &fClick to Cancel'
+    subject:
+      name: '&#6BFF00&lPAY'
+      lore:
+        - '&fSend &#6BFF00$%amount% &fto &#00B5FF%player%&f?'
+    confirm:
+      name: '&#71F521&lCONFIRM'
+      lore:
+        - '&#71F521▶ &fClick to Confirm'
+
+
+# ======================================================================
+#  Private messages (/msg, /messagetoggle)
+# ======================================================================
+msg:
+  # %player% - the other player, %message% - the text
+  sent: "&7[&eYou &7▶ &e%player%&7] &f%message%"
+  received: "&7[&e%player% &7▶ &eYou&7] &f%message%"
+  # shown to operators: %sender% wrote to %player%
+  spy: "&8[&7SPY&8] &7%sender% ▶ %player%: &f%message%"
+  disabled: "&c%player% has private messages turned off."
+  toggle-on: "&aPrivate messages are now &2on&a."
+  toggle-off: "&cPrivate messages are now &4off&c."
