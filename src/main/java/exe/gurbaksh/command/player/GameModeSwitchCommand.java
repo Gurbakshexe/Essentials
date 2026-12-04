@@ -89,7 +89,7 @@ public final class GameModeSwitchCommand extends BaseCommand {
             return true;
         }
 
-        // naming yourself (also as a Bedrock player without the prefix) does not need essentials.gamemode.others
+        // naming yourself does not need essentials.gamemode.others
         boolean namesSelf = args.length == 2 && sender instanceof Player self
                 && self.equals(CommandUtil.findVisiblePlayer(sender, args[1]));
         if (args.length == 1 || namesSelf) {

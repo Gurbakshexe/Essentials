@@ -1,7 +1,6 @@
 package exe.gurbaksh.economy.hook;
 
 import exe.gurbaksh.economy.Amounts;
-import exe.gurbaksh.util.PlayerNames;
 import exe.gurbaksh.economy.EconomyManager;
 import exe.gurbaksh.economy.account.Account;
 import exe.gurbaksh.economy.account.AccountStore;
@@ -39,11 +38,8 @@ public final class VaultProvider implements net.milkbowl.vault.economy.Economy {
         return name == null ? null : Bukkit.getOfflinePlayerIfCached(name);
     }
 
-    /** Stored account by name, also trying the Bedrock (Floodgate) prefix. */
     private Optional<Account> byName(String name) {
-        Optional<Account> found = economy.accounts().findByName(name);
-        String bedrock = PlayerNames.withBedrockPrefix(name);
-        return found.isPresent() || bedrock == null ? found : economy.accounts().findByName(bedrock);
+        return economy.accounts().findByName(name);
     }
 
     private Optional<Account> existing(String name) {

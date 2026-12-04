@@ -75,7 +75,6 @@ import exe.gurbaksh.manager.WarpManager;
 import exe.gurbaksh.storage.Database;
 import exe.gurbaksh.util.MenuOpener;
 import exe.gurbaksh.util.Permissions;
-import exe.gurbaksh.util.PlayerNames;
 import exe.gurbaksh.util.Tasks;
 import org.bukkit.GameMode;
 import org.bukkit.command.PluginCommand;
@@ -115,7 +114,6 @@ public final class Essentials extends JavaPlugin {
         // Detect Folia now, so the class lookup does not happen on the first player join.
         Tasks.isFolia();
         this.settings = new Settings(this);
-        PlayerNames.detectBedrockPrefix();
         this.messages = new Messages(this);
         this.database = new Database(this);
         try {
@@ -177,7 +175,6 @@ public final class Essentials extends JavaPlugin {
     /** Re-reads config.yml and messages.yml and applies the changes (/essentials reload, the only reload command). */
     public void reloadAll() {
         settings.reload();
-        PlayerNames.detectBedrockPrefix();
         messages.reload();
         nightVisionManager.refreshOnline();
         vanishManager.refreshAll();

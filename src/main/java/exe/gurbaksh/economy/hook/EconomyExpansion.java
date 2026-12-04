@@ -1,6 +1,5 @@
 package exe.gurbaksh.economy.hook;
 
-import exe.gurbaksh.util.PlayerNames;
 import exe.gurbaksh.economy.Amounts;
 import exe.gurbaksh.economy.EconomyManager;
 import exe.gurbaksh.economy.account.Account;
@@ -85,11 +84,8 @@ public final class EconomyExpansion extends PlaceholderExpansion {
             return null;
         }
         Optional<Account> account = economy.accounts().findByName(name);
-        if (account.isEmpty() && PlayerNames.withBedrockPrefix(name) != null) {
-            account = economy.accounts().findByName(PlayerNames.withBedrockPrefix(name));
-        }
         if (account.isEmpty()) {
-            Player online = PlayerNames.findOnline(name);
+            Player online = Bukkit.getPlayerExact(name);
             account = online == null ? Optional.empty() : economy.accounts().find(online.getUniqueId());
         }
         return account.map(a -> view.apply(a.balance())).orElse(null);

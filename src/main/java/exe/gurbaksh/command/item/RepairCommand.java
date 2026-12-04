@@ -51,7 +51,7 @@ public final class RepairCommand extends BaseCommand {
             return true;
         }
 
-        // "/repair all <own name>" (also as a Bedrock player without the prefix) behaves like "/repair all"
+        // "/repair all <own name>" behaves like "/repair all"
         boolean namesSelf = args.length == 2 && sender instanceof Player self
                 && self.equals(CommandUtil.findVisiblePlayer(sender, args[1]));
         if (args[0].equalsIgnoreCase(ALL) && (args.length == 1 || namesSelf)) {

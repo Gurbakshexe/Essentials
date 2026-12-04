@@ -69,7 +69,7 @@ public abstract class TargetCommand extends BaseCommand {
             return true;
         }
 
-        // resolve first so naming yourself (also as a Bedrock player without the prefix) only needs the self permission
+        // resolve first so naming yourself only needs the self permission
         Player target = CommandUtil.findVisiblePlayer(sender, args[0]);
         boolean self = target != null && sender instanceof Player senderPlayer
                 && senderPlayer.getUniqueId().equals(target.getUniqueId());

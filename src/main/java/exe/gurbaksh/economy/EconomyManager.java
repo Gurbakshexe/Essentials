@@ -10,7 +10,6 @@ import exe.gurbaksh.economy.hook.PlaceholderHook;
 import exe.gurbaksh.economy.hook.VaultHook;
 import exe.gurbaksh.storage.Database;
 import exe.gurbaksh.util.FileUtil;
-import exe.gurbaksh.util.PlayerNames;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -21,7 +20,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
-import java.util.Optional;
 
 /**
  * Owns everything of the economy: accounts, pay switches, payments, the periodic save and the
@@ -113,10 +111,8 @@ public final class EconomyManager {
 
     /** Finds a stored account by name, falling back to a player who is online right now. */
     public Account findAccount(String name) {
-        return accounts.findByName(name)
-                .or(() -> Optional.ofNullable(PlayerNames.withBedrockPrefix(name)).flatMap(accounts::findByName))
-                .orElseGet(() -> {
-            Player online = PlayerNames.findOnline(name);
+        return accounts.findByName(name).orElseGet(() -> {
+            Player online = Bukkit.getPlayerExact(name);
             return online == null ? null : accounts.getOrCreate(online.getUniqueId(), online.getName());
         });
     }

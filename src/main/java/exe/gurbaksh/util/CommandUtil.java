@@ -21,9 +21,9 @@ public final class CommandUtil {
         return sender.isOp() || sender.hasPermission(permission);
     }
 
-    /** Looks up an online player by name (Bedrock prefix optional), hiding players the sender cannot see. */
+    /** Looks up an online player by exact name (case-insensitive; works for any name, including Bedrock names like ".Steve"), hiding players the sender cannot see. */
     public static Player findVisiblePlayer(CommandSender sender, String name) {
-        Player target = PlayerNames.findOnline(name);
+        Player target = Bukkit.getPlayerExact(name);
         if (target == null) {
             return null;
         }
@@ -41,7 +41,7 @@ public final class CommandUtil {
             if (sender instanceof Player viewer && !viewer.canSee(online)) {
                 continue;
             }
-            if (PlayerNames.matchesPrefix(online.getName(), lowered)) {
+            if (online.getName().toLowerCase(Locale.ROOT).startsWith(lowered)) {
                 names.add(online.getName());
             }
         }
