@@ -309,7 +309,7 @@ itemrename:
 # ----------------------------------------------------------------------
 #  Balances are whole numbers. Amounts can be typed with suffixes: 5k, 2.5m, 1b, 3t.
 #  All economy texts (chat messages, menu title and item names) are in messages.yml (economy section).
-#  Players' balances are saved in plugins/Essentials/Data/players.yml.
+#  Players' balances are saved in plugins/Essentials/Data/data.db.
 #  The economy registers itself with Vault and PlaceholderAPI when they are installed.
 economy:
   # Money a player starts with the first time they join.
