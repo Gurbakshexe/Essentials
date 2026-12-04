@@ -356,6 +356,12 @@ economy:
 # ----------------------------------------------------------------------
 #  Chat format
 # ----------------------------------------------------------------------
+#  Bedrock players (Geyser + Floodgate) get this prefix in front of their name, e.g. ".Steve".
+#  Keep it the same as "username-prefix" in Floodgate's config.yml. Commands then find Bedrock
+#  players with or without the prefix (/msg Steve finds .Steve). Set '' to turn this off.
+bedrock-prefix: '.'
+
+# ----------------------------------------------------------------------
 #  Format of public chat. Leave it empty ('') to keep the server's own chat format.
 #  %player% - the sender's name, %chat% - the message,
 #  %prefix% / %suffix% - from your permission plugin through Vault (empty without Vault),

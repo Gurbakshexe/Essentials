@@ -21,9 +21,9 @@ public final class CommandUtil {
         return sender.isOp() || sender.hasPermission(permission);
     }
 
-    /** Looks up an online player by exact name, hiding players the sender cannot see. */
+    /** Looks up an online player by name (Bedrock prefix optional), hiding players the sender cannot see. */
     public static Player findVisiblePlayer(CommandSender sender, String name) {
-        Player target = Bukkit.getPlayerExact(name);
+        Player target = PlayerNames.findOnline(name);
         if (target == null) {
             return null;
         }
@@ -41,7 +41,7 @@ public final class CommandUtil {
             if (sender instanceof Player viewer && !viewer.canSee(online)) {
                 continue;
             }
-            if (online.getName().toLowerCase(Locale.ROOT).startsWith(lowered)) {
+            if (PlayerNames.matchesPrefix(online.getName(), lowered)) {
                 names.add(online.getName());
             }
         }
