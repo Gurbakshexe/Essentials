@@ -54,6 +54,7 @@ public final class Database implements AutoCloseable {
                 st.execute("CREATE TABLE IF NOT EXISTS warps ("
                         + "key TEXT PRIMARY KEY, name TEXT NOT NULL, world TEXT NOT NULL, "
                         + "x REAL NOT NULL, y REAL NOT NULL, z REAL NOT NULL, yaw REAL NOT NULL, pitch REAL NOT NULL)");
+                st.execute("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)");
                 st.execute("CREATE TABLE IF NOT EXISTS spawn ("
                         + "id INTEGER PRIMARY KEY CHECK (id = 1), world TEXT NOT NULL, "
                         + "x REAL NOT NULL, y REAL NOT NULL, z REAL NOT NULL, yaw REAL NOT NULL, pitch REAL NOT NULL)");
@@ -98,6 +99,38 @@ public final class Database implements AutoCloseable {
             } finally {
                 connection.setAutoCommit(auto);
             }
+        }
+    }
+
+    /** True if the one-time marker (for example "the old YAML file was imported") is set. Errors count as set. */
+    public boolean flag(String key) {
+        try {
+            return execute(c -> {
+                try (var ps = c.prepareStatement("SELECT 1 FROM meta WHERE key = ?")) {
+                    ps.setString(1, key);
+                    try (var rs = ps.executeQuery()) {
+                        return rs.next();
+                    }
+                }
+            });
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.WARNING, "Could not read '" + key + "' from data.db", e);
+            return true;
+        }
+    }
+
+    /** Sets a one-time marker. */
+    public void setFlag(String key) {
+        try {
+            execute(c -> {
+                try (var ps = c.prepareStatement("INSERT OR REPLACE INTO meta (key, value) VALUES (?, '1')")) {
+                    ps.setString(1, key);
+                    ps.executeUpdate();
+                }
+                return null;
+            });
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.WARNING, "Could not write '" + key + "' to data.db", e);
         }
     }
 

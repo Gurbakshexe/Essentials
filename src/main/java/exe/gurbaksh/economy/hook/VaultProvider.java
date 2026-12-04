@@ -1,6 +1,7 @@
 package exe.gurbaksh.economy.hook;
 
 import exe.gurbaksh.economy.Amounts;
+import exe.gurbaksh.util.PlayerNames;
 import exe.gurbaksh.economy.EconomyManager;
 import exe.gurbaksh.economy.account.Account;
 import exe.gurbaksh.economy.account.AccountStore;
@@ -38,8 +39,15 @@ public final class VaultProvider implements net.milkbowl.vault.economy.Economy {
         return name == null ? null : Bukkit.getOfflinePlayerIfCached(name);
     }
 
+    /** Stored account by name, also trying the Bedrock (Floodgate) prefix. */
+    private Optional<Account> byName(String name) {
+        Optional<Account> found = economy.accounts().findByName(name);
+        String bedrock = PlayerNames.withBedrockPrefix(name);
+        return found.isPresent() || bedrock == null ? found : economy.accounts().findByName(bedrock);
+    }
+
     private Optional<Account> existing(String name) {
-        Optional<Account> byName = economy.accounts().findByName(name);
+        Optional<Account> byName = byName(name);
         if (byName.isPresent()) {
             return byName;
         }
@@ -48,7 +56,7 @@ public final class VaultProvider implements net.milkbowl.vault.economy.Economy {
     }
 
     private Account ensure(String name) {
-        Optional<Account> byName = economy.accounts().findByName(name);
+        Optional<Account> byName = byName(name);
         if (byName.isPresent()) {
             return byName.get();
         }
@@ -186,7 +194,7 @@ public final class VaultProvider implements net.milkbowl.vault.economy.Economy {
         if (account == null) {
             return new EconomyResponse(0, 0, ResponseType.FAILURE, "Unknown player");
         }
-        if (Double.isNaN(amount) || amount < 0) {
+        if (Double.isNaN(amount) || Double.isInfinite(amount) || amount < 0) {
             return new EconomyResponse(0, account.balance(), ResponseType.FAILURE, "Amount must be positive");
         }
         long whole = Amounts.ceil(amount);
@@ -204,8 +212,10 @@ public final class VaultProvider implements net.milkbowl.vault.economy.Economy {
         if (Double.isNaN(amount) || amount < 0) {
             return new EconomyResponse(0, account.balance(), ResponseType.FAILURE, "Amount must be positive");
         }
-        long whole = Amounts.floor(amount);
-        account.deposit(whole);
+        if (Double.isInfinite(amount)) {
+            return new EconomyResponse(0, account.balance(), ResponseType.FAILURE, "Amount must be finite");
+        }
+        long whole = account.deposit(Amounts.floor(amount));
         economy.accounts().markDirty();
         return new EconomyResponse(whole, account.balance(), ResponseType.SUCCESS, null);
     }

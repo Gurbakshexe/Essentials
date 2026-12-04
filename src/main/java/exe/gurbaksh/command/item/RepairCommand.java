@@ -51,7 +51,10 @@ public final class RepairCommand extends BaseCommand {
             return true;
         }
 
-        if (args[0].equalsIgnoreCase(ALL) && args.length == 1) {
+        // "/repair all <own name>" (also as a Bedrock player without the prefix) behaves like "/repair all"
+        boolean namesSelf = args.length == 2 && sender instanceof Player self
+                && self.equals(CommandUtil.findVisiblePlayer(sender, args[1]));
+        if (args[0].equalsIgnoreCase(ALL) && (args.length == 1 || namesSelf)) {
             Player player = requirePlayer(sender);
             if (player != null && checkPermission(player, Permissions.REPAIR_ALL)
                     && !cooldowns().isBlocked(player, COOLDOWN_ALL)) {

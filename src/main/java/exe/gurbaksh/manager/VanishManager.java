@@ -122,6 +122,19 @@ public final class VanishManager {
 
         if (isVanished(player)) {
             updateViewers(player);
+        } else {
+            // hidePlayer is remembered by UUID, so a player who left vanished and comes back visible
+            // (persistence off, permission removed) would otherwise stay hidden from everybody
+            for (Player viewer : Bukkit.getOnlinePlayers()) {
+                if (viewer.getUniqueId().equals(player.getUniqueId())) {
+                    continue;
+                }
+                Tasks.runOnEntity(plugin, viewer, () -> {
+                    if (!isVanished(player) && !viewer.canSee(player)) {
+                        viewer.showPlayer(plugin, player);
+                    }
+                });
+            }
         }
     }
 

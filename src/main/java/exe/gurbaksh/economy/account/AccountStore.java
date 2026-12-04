@@ -27,6 +27,7 @@ public final class AccountStore {
     private final Map<UUID, Account> accounts = new ConcurrentHashMap<>();
     private final Map<String, UUID> names = new ConcurrentHashMap<>();
     private final AtomicBoolean dirty = new AtomicBoolean();
+    private static final String IMPORTED_FLAG = "imported.players-yml";
     private final Object transferLock = new Object();
     private volatile long startBalance;
 
@@ -98,7 +99,8 @@ public final class AccountStore {
     /** Moves money atomically. Returns false (and changes nothing) if the sender cannot afford it. */
     public boolean transfer(Account from, Account to, long amount) {
         synchronized (transferLock) {
-            if (!from.withdraw(amount)) {
+            // refuse instead of silently destroying the part that would go over the cap
+            if (amount < 0 || (from != to && to.balance() > Account.MAX_BALANCE - amount) || !from.withdraw(amount)) {
                 return false;
             }
             to.deposit(amount);
@@ -136,7 +138,9 @@ public final class AccountStore {
             logger.log(Level.SEVERE, "Could not read the accounts from data.db", e);
         }
         dirty.set(false);
-        if (accounts.isEmpty()) {
+        if (!accounts.isEmpty()) {
+            database.setFlag(IMPORTED_FLAG);
+        } else if (!database.flag(IMPORTED_FLAG)) {
             importLegacyYaml();
         }
     }
@@ -172,12 +176,17 @@ public final class AccountStore {
         }
         save();
         if (!dirty.get()) {
+            database.setFlag(IMPORTED_FLAG);
             logger.info("Imported " + accounts.size() + " accounts from " + legacyFile.getName() + " into data.db.");
         }
     }
 
+    /**
+     * Writes the changed accounts. Every account carries its own dirty flag, so this scans them too:
+     * a balance changed through {@link Account} without {@link #markDirty()} is never lost.
+     */
     public void saveIfDirty() {
-        if (dirty.get()) {
+        if (dirty.get() || accounts.values().stream().anyMatch(Account::isDirty)) {
             save();
         }
     }

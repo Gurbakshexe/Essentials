@@ -26,7 +26,10 @@ public final class BalanceCommand extends BaseCommand {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (args.length == 0) {
+        // "/bal <own name>" (with or without the Bedrock prefix) only needs the self permission
+        boolean namesSelf = args.length == 1 && sender instanceof Player self
+                && self.equals(CommandUtil.findVisiblePlayer(sender, args[0]));
+        if (args.length == 0 || namesSelf) {
             if (!(sender instanceof Player player)) {
                 messages().send(sender, Message.ECO_CONSOLE_NEEDS_PLAYER);
                 return true;

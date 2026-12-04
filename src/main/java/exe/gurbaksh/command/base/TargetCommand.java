@@ -60,16 +60,22 @@ public abstract class TargetCommand extends BaseCommand {
             return true;
         }
 
-        boolean namesSelf = sender instanceof Player p && args.length == 1 && p.getName().equalsIgnoreCase(args[0]);
-        if (!checkPermission(sender, namesSelf ? selfPermission : othersPermission)) {
-            return true;
-        }
         if (args.length > 1) {
-            sendUsage(sender, "/" + label + " [player]");
+            if (CommandUtil.has(sender, selfPermission) || CommandUtil.has(sender, othersPermission)) {
+                sendUsage(sender, "/" + label + " [player]");
+            } else {
+                messages().send(sender, Message.NO_PERMISSION);
+            }
             return true;
         }
 
+        // resolve first so naming yourself (also as a Bedrock player without the prefix) only needs the self permission
         Player target = CommandUtil.findVisiblePlayer(sender, args[0]);
+        boolean self = target != null && sender instanceof Player senderPlayer
+                && senderPlayer.getUniqueId().equals(target.getUniqueId());
+        if (!checkPermission(sender, self ? selfPermission : othersPermission)) {
+            return true;
+        }
         if (target == null) {
             messages().send(sender, Message.PLAYER_NOT_FOUND);
             return true;
@@ -78,8 +84,6 @@ public abstract class TargetCommand extends BaseCommand {
             return true;
         }
 
-        boolean self = sender instanceof Player senderPlayer
-                && senderPlayer.getUniqueId().equals(target.getUniqueId());
         Tasks.runOnEntity(context.plugin(), target, () -> run(sender, target, self));
         return true;
     }

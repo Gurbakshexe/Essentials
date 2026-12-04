@@ -18,7 +18,7 @@ public final class DeathListener implements Listener {
         this.deathLocations = deathLocations;
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
         deathLocations.set(player.getUniqueId(), player.getLocation());

@@ -26,10 +26,15 @@ public final class VanishListener implements Listener {
         this.settings = settings;
     }
 
+    /** Restores vanish first, so every later join handler (ours and other plugins') already sees it. */
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onJoinRestore(PlayerJoinEvent event) {
+        vanishManager.handleJoin(event.getPlayer());
+    }
+
     @EventHandler(priority = EventPriority.HIGH)
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
-        vanishManager.handleJoin(player);
         if (settings.vanish().hideJoinQuit() && vanishManager.isVanished(player)) {
             event.joinMessage(null);
         }
@@ -41,7 +46,12 @@ public final class VanishListener implements Listener {
         if (settings.vanish().hideJoinQuit() && vanishManager.isVanished(player)) {
             event.quitMessage(null);
         }
-        vanishManager.handleQuit(player);
+    }
+
+    /** Forgets the runtime state last, so later quit handlers still know the player was vanished. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onQuitForget(PlayerQuitEvent event) {
+        vanishManager.handleQuit(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.HIGH)

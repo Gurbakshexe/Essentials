@@ -72,7 +72,7 @@ public final class WelcomeListener implements Listener {
         Title.Times times = Messages.times(welcome.fadeInTicks(), welcome.stayTicks(), welcome.fadeOutTicks());
         String[] replacements = {
                 "%player%", joined.getName(),
-                "%online%", String.valueOf(Bukkit.getOnlinePlayers().size()),
+                "%online%", String.valueOf(Math.max(0, Bukkit.getOnlinePlayers().size() - vanishManager.vanishedIds().size())),
                 "%max%", String.valueOf(Bukkit.getMaxPlayers())};
 
         if (welcome.audience() == WelcomeSettings.Audience.PLAYER) {

@@ -5,6 +5,7 @@ import exe.gurbaksh.config.Messages;
 import exe.gurbaksh.config.Settings;
 import exe.gurbaksh.config.VanishSettings;
 import exe.gurbaksh.manager.VanishManager;
+import exe.gurbaksh.util.PlayerNames;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -58,7 +59,9 @@ public final class VanishCommandListener implements Listener {
         if (vanish.blockTargetedCommands() && vanish.targetedCommands().contains(command) && parts.length > 1) {
             Set<String> hidden = vanishManager.vanishedNames();
             for (int i = 1; i < parts.length; i++) {
-                if (hidden.contains(parts[i].toLowerCase(Locale.ROOT))) {
+                String typed = parts[i].toLowerCase(Locale.ROOT);
+                String bedrock = PlayerNames.withBedrockPrefix(typed);
+                if (hidden.contains(typed) || (bedrock != null && hidden.contains(bedrock))) {
                     event.setCancelled(true);
                     messages.send(player, Message.PLAYER_NOT_FOUND);
                     return;

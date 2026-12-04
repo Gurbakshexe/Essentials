@@ -22,6 +22,7 @@ public final class PayPreferences {
     private final File legacyFile;
     private final Logger logger;
     private final Map<PayOption, Set<UUID>> sets = new EnumMap<>(PayOption.class);
+    private static final String IMPORTED_FLAG = "imported.pay-options-yml";
     private final AtomicBoolean dirty = new AtomicBoolean();
 
     public PayPreferences(Database database, File legacyFile, Logger logger) {
@@ -40,12 +41,10 @@ public final class PayPreferences {
     /** Flips the option and returns the new state (true = the option is now set). */
     public boolean toggle(PayOption option, UUID player) {
         Set<UUID> set = sets.get(option);
+        // mark after the change: a save running right now could otherwise clear the flag and miss it
+        boolean nowSet = !set.remove(player) && set.add(player);
         dirty.set(true);
-        if (set.remove(player)) {
-            return false;
-        }
-        set.add(player);
-        return true;
+        return nowSet;
     }
 
     public void load() {
@@ -71,7 +70,10 @@ public final class PayPreferences {
             logger.log(Level.SEVERE, "Could not read the pay options from data.db", e);
         }
         dirty.set(false);
-        if (sets.values().stream().allMatch(Set::isEmpty)) {
+        if (!sets.values().stream().allMatch(Set::isEmpty)) {
+            database.setFlag(IMPORTED_FLAG);
+        } else if (!database.flag(IMPORTED_FLAG)) {
+            // only once: otherwise switching every option off would bring the old file back on restart
             importLegacyYaml();
         }
     }
@@ -101,6 +103,9 @@ public final class PayPreferences {
             }
         }
         save();
+        if (!dirty.get()) {
+            database.setFlag(IMPORTED_FLAG);
+        }
     }
 
     public void saveIfDirty() {

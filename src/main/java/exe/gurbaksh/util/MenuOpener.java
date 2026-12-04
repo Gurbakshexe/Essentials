@@ -113,7 +113,7 @@ public final class MenuOpener {
 
     private static Method method(Class<?> owner, String name, Class<?>[] parameterTypes)
             throws NoSuchMethodException {
-        String key = owner.getName() + '#' + name + '/' + parameterTypes.length;
+        String key = owner.getName() + '#' + name + java.util.Arrays.toString(parameterTypes);
         Method cached = METHODS.get(key);
         if (cached != null) {
             return cached;

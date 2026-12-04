@@ -57,11 +57,18 @@ public final class Account {
         dirty = true;
     }
 
-    public synchronized void deposit(long amount) {
-        if (amount > 0) {
-            balance = clamp(balance + amount);
+    /** Adds the amount (capped at {@link #MAX_BALANCE}) and returns how much was really added. */
+    public synchronized long deposit(long amount) {
+        if (amount <= 0) {
+            return 0;
+        }
+        // compare by subtraction: balance + amount could overflow a long and wrap to a negative number
+        long added = Math.min(amount, MAX_BALANCE - balance);
+        if (added > 0) {
+            balance += added;
             dirty = true;
         }
+        return added;
     }
 
     /** Removes the amount if the balance covers it. */
