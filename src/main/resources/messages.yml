@@ -1,13 +1,9 @@
-# ======================================================================
-#  Essentials - messages.yml
-#
-#  Every message the plugin sends. Run  /essentials reload  after editing.
-#
-#  Colours:       legacy codes (&a, &c, &l ...) and hex codes (&#RRGGBB) both work.
-#  Placeholders:  written like %player%. They only work in the messages
-#                 that list them in a comment.
-#  Disable:       set a message to "" (empty) and it is not sent at all.
-# ======================================================================
+# ███████╗███████╗███████╗███████╗███╗   ██╗████████╗██╗ █████╗ ██╗     ███████╗
+# ██╔════╝██╔════╝██╔════╝██╔════╝████╗  ██║╚══██╔══╝██║██╔══██╗██║     ██╔════╝
+# █████╗  ███████╗███████╗█████╗  ██╔██╗ ██║   ██║   ██║███████║██║     ███████╗
+# ██╔══╝  ╚════██║╚════██║██╔══╝  ██║╚██╗██║   ██║   ██║██╔══██║██║     ╚════██║
+# ███████╗███████║███████║███████╗██║ ╚████║   ██║   ██║██║  ██║███████╗███████║
+# ╚══════╝╚══════╝╚══════╝╚══════╝╚═╝  ╚═══╝   ╚═╝   ╚═╝╚═╝  ╚═╝╚══════╝╚══════╝ 
 
 
 # ----------------------------------------------------------------------
@@ -328,7 +324,7 @@ msg:
   sent: "&7[&eYou &7▶ &e%player%&7] &f%message%"
   received: "&7[&e%player% &7▶ &eYou&7] &f%message%"
   # shown to operators: %sender% wrote to %player%
-  spy: "&8[&7SPY&8] &7%sender% ▶ %player%: &f%message%"
+  spy: "&8[&7MSG&8] &7%sender% ▶ %player%: &f%message%"
   disabled: "&c%player% has private messages turned off."
   self: "&cYou can't message yourself."
   toggle-on: "&aPrivate messages are now Enabled."
