@@ -115,7 +115,7 @@ public final class Essentials extends JavaPlugin {
         // Detect Folia now, so the class lookup does not happen on the first player join.
         Tasks.isFolia();
         this.settings = new Settings(this);
-        PlayerNames.setBedrockPrefix(getConfig().getString("bedrock-prefix", "."));
+        PlayerNames.detectBedrockPrefix();
         this.messages = new Messages(this);
         this.database = new Database(this);
         try {
@@ -177,7 +177,7 @@ public final class Essentials extends JavaPlugin {
     /** Re-reads config.yml and messages.yml and applies the changes (/essentials reload, the only reload command). */
     public void reloadAll() {
         settings.reload();
-        PlayerNames.setBedrockPrefix(getConfig().getString("bedrock-prefix", "."));
+        PlayerNames.detectBedrockPrefix();
         messages.reload();
         nightVisionManager.refreshOnline();
         vanishManager.refreshAll();

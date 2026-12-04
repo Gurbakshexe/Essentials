@@ -4,7 +4,7 @@ version: '${project.version}'
 api-version: '1.21'
 author: Gurbaksh
 folia-supported: true
-softdepend: [Vault, PlaceholderAPI]
+softdepend: [Vault, PlaceholderAPI, floodgate]
 
 commands:
   anvil:

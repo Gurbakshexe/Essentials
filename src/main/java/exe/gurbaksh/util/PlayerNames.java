@@ -19,9 +19,23 @@ public final class PlayerNames {
     private PlayerNames() {
     }
 
-    /** Sets the Floodgate username prefix (config.yml {@code bedrock-prefix}). Empty turns the fallback off. */
-    public static void setBedrockPrefix(String prefix) {
-        bedrockPrefix = prefix == null ? "" : prefix;
+    /**
+     * Uses Floodgate's own username prefix when Floodgate is installed (its API is read by reflection,
+     * so there is no compile-time dependency), otherwise Floodgate's default ".".
+     */
+    public static void detectBedrockPrefix() {
+        String prefix = ".";
+        try {
+            Class<?> api = Class.forName("org.geysermc.floodgate.api.FloodgateApi");
+            Object instance = api.getMethod("getInstance").invoke(null);
+            Object value = api.getMethod("getPlayerPrefix").invoke(instance);
+            if (value instanceof String configured) {
+                prefix = configured;
+            }
+        } catch (ReflectiveOperationException | LinkageError | RuntimeException ignored) {
+            // Floodgate not installed or not ready: keep the default
+        }
+        bedrockPrefix = prefix;
     }
 
     public static String bedrockPrefix() {
