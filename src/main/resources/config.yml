@@ -1,10 +1,10 @@
-# ======================================================================
-#  Essentials - config.yml
-#
-#  Settings for the plugin. Run  /essentials reload  after editing (it reloads config.yml and messages.yml).
-#  Every message (and the chat prefix) is in messages.yml.
-# ======================================================================
-
+# ███████╗███████╗███████╗███████╗███╗   ██╗████████╗██╗ █████╗ ██╗     ███████╗
+# ██╔════╝██╔════╝██╔════╝██╔════╝████╗  ██║╚══██╔══╝██║██╔══██╗██║     ██╔════╝
+# █████╗  ███████╗███████╗█████╗  ██╔██╗ ██║   ██║   ██║███████║██║     ███████╗
+# ██╔══╝  ╚════██║╚════██║██╔══╝  ██║╚██╗██║   ██║   ██║██╔══██║██║     ╚════██║
+# ███████╗███████║███████║███████╗██║ ╚████║   ██║   ██║██║  ██║███████╗███████║
+# ╚══════╝╚══════╝╚══════╝╚══════╝╚═╝  ╚═══╝   ╚═╝   ╚═╝╚═╝  ╚═╝╚══════╝╚══════╝ 
+                                                                              
 
 # ----------------------------------------------------------------------
 #  Cooldowns
@@ -54,8 +54,7 @@ cooldowns:
   flyspeed: 0
   walkspeed: 0
   back: 5
-  # spawn and warps (this is the wait between two uses, the countdown before the
-  # teleport is set in the spawn and warp sections below)
+  # teleport
   setspawn: 0
   delspawn: 0
   spawn: 0
@@ -102,6 +101,8 @@ welcome:
 spawn:
   # Seconds the player waits before being teleported. 0 = teleport instantly.
   delay-seconds: 5
+  # First time joined teleport on spawn.
+  first-join-spawn: true
   # Where the countdown message is shown: Chat, ActionBar, Title (big text) or Subtitle (small text).
   display: Chat
   # Sounds. Use a Minecraft sound name (block.note_block.pling) or the enum style (BLOCK_NOTE_BLOCK_PLING).
@@ -125,15 +126,6 @@ spawn:
       sound: block.note_block.bass
       volume: 1.0
       pitch: 1.0
-
-
-# ----------------------------------------------------------------------
-#  First join
-# ----------------------------------------------------------------------
-#  true  = a player who joins the server for the very first time is teleported to the spawn
-#          set with /setspawn automatically (no countdown). Does nothing while no spawn is set.
-#  false = new players start at the normal world spawn.
-first-join-spawn: true
 
 
 # ----------------------------------------------------------------------
